@@ -83,9 +83,14 @@ src_configure() {
 
 src_install() {
 	# Приватная libjpeg.so.8: оставляем только саму библиотеку
+	# (cmake_src_install, а не ручной doins: при установке cmake заменяет
+	# заглушку RPATH из дерева сборки на /opt/pantum/lib)
 	cmake_src_install
-	rm -r "${ED}"/opt/pantum/{include,share,lib/cmake,lib/pkgconfig} || die
+	rm -r "${ED}"/opt/pantum/{include,lib/cmake,lib/pkgconfig} || die
 	rm "${ED}"/opt/pantum/lib/libjpeg.so || die
+	# документацию libjpeg-turbo eclass кладёт в /usr/share/doc/${PF}
+	rm -r "${ED}"/usr/share/doc/${PF} || die
+	newdoc "${CMAKE_USE_DIR}"/LICENSE.md libjpeg-turbo-LICENSE.md
 
 	# ptqpdf и библиотеки сканера; права из deb (0755 у ptqpdf) сохраняем.
 	# ippfilter (ipp-usb для USB-подключения через IPP и его systemd-юнит)

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>maintainer@gentoo.org</email>
+		<name>Gentoo Maintainer</name>
+	</maintainer>
+	<longdescription lang="en">
+		Proprietary CUPS filters, PPD files and SANE backends for Pantum
+		printers and multifunction devices (P, M, BP, BM, CP, CM series,
+		including M6500/M6507/M6550). The vendor binaries require
+		libjpeg.so.8, so the package builds a private copy of libjpeg-turbo
+		with libjpeg v8 API/ABI emulation into /opt/pantum/lib instead of
+		requiring the system libjpeg-turbo to be rebuilt.
+	</longdescription>
+	<longdescription lang="ru">
+		Проприетарные фильтры CUPS, PPD-файлы и SANE-драйверы для принтеров
+		и МФУ Pantum (серии P, M, BP, BM, CP, CM, включая M6500/M6507/M6550).
+		Бинарники производителя требуют libjpeg.so.8, поэтому пакет собирает
+		приватную копию libjpeg-turbo с эмуляцией API/ABI libjpeg v8 в
+		/opt/pantum/lib, не требуя пересборки системной libjpeg-turbo.
+	</longdescription>
+	<upstream>
+		<remote-id type="homepage">https://global.pantum.com/support/</remote-id>
+	</upstream>
+</pkgmetadata>

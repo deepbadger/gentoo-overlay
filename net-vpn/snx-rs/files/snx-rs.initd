@@ -1,0 +1,28 @@
+#!/sbin/openrc-run
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="SNX-RS VPN client"
+
+: "${SNX_RS_OPTS:=-m command -l info}"
+: "${SNX_RS_LOG:=/var/log/snx-rs.log}"
+
+command="/usr/bin/snx-rs"
+command_args="${SNX_RS_OPTS}"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="${SNX_RS_LOG}"
+error_log="${SNX_RS_LOG}"
+supervisor="supervise-daemon"
+respawn_delay=5
+respawn_max=0
+
+depend() {
+	need net
+	after firewall
+}
+
+start_pre() {
+	if [ "${output_log}" != "/dev/null" ]; then
+		checkpath -f -m 0640 -o root:root "${output_log}"
+	fi
+}

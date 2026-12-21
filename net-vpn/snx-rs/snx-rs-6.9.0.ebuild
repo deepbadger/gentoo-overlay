@@ -831,7 +831,7 @@ declare -A GIT_CRATES=(
 # Cargo.lock pulls slint/parlance requiring newer Rust than upstream docs state.
 RUST_MIN_VER="1.96"
 
-inherit cargo desktop systemd xdg
+inherit cargo desktop xdg
 
 DESCRIPTION="Open source Check Point VPN client"
 HOMEPAGE="https://github.com/ancwrd1/snx-rs"
@@ -875,6 +875,8 @@ RDEPEND="${DEPEND}
 	)
 "
 
+BDEPEND="virtual/pkgconfig"
+
 QA_FLAGS_IGNORED="usr/bin/.*"
 
 src_configure() {
@@ -903,7 +905,8 @@ src_install() {
 		doins package/icons/*.svg
 	fi
 
-	systemd_dounit package/snx-rs.service
+	newinitd "${FILESDIR}"/snx-rs.initd snx-rs
+	newconfd "${FILESDIR}"/snx-rs.confd snx-rs
 
 	dodoc README.md CHANGELOG.md
 	docinto docs
@@ -917,9 +920,11 @@ pkg_postinst() {
 		xdg_pkg_postinst
 	fi
 
-	elog "The snx-rs command-mode service is installed as a systemd unit:"
-	elog "  systemctl enable --now snx-rs"
+	elog "The snx-rs command-mode daemon is installed as an OpenRC service:"
+	elog "  rc-update add snx-rs default"
+	elog "  rc-service snx-rs start"
 	elog
+	elog "Service options and log path can be changed in /etc/conf.d/snx-rs."
 	elog "Configuration file: ~/.config/snx-rs/snx-rs.conf"
 	elog "Standalone CLI mode: snx-rs -s <server> -o <login-type>"
 	if use webkit; then

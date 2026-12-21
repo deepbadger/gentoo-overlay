@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>maintainer@gentoo.org</email>
+		<name>Gentoo Maintainer</name>
+	</maintainer>
+	<longdescription lang="en">
+		snx-rs is an open source client for Check Point VPN tunnels. It
+		supports IPsec (IKEv1/IKEv2) and legacy SSL tunnels, MFA login
+		types, split DNS, native kernel XFRM IPsec on Linux, and persistent
+		IPsec sessions. The package provides the snx-rs daemon/CLI, the
+		snxctl control utility and an optional Slint-based GUI with tray
+		icon.
+	</longdescription>
+	<longdescription lang="ru">
+		snx-rs — открытый клиент для VPN-туннелей Check Point. Поддерживает
+		IPsec (IKEv1/IKEv2) и устаревшие SSL-туннели, MFA-аутентификацию,
+		split DNS, нативный kernel XFRM IPsec в Linux и сохранение
+		IPsec-сессии. Пакет устанавливает snx-rs (демон/CLI), утилиту
+		управления snxctl и опциональный GUI на Slint с иконкой в трее.
+	</longdescription>
+	<use>
+		<flag name="gui">Build and install the snx-rs-gui tray frontend and desktop integration</flag>
+		<flag name="webkit">Enable the embedded Mobile Access portal in the GUI (requires WebKitGTK 6.0)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">ancwrd1/snx-rs</remote-id>
+	</upstream>
+</pkgmetadata>

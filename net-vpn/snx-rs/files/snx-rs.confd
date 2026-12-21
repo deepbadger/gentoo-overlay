@@ -1,0 +1,5 @@
+# Command-line options for the snx-rs command-mode daemon.
+#SNX_RS_OPTS="-m command -l info"
+
+# Log file for daemon stdout/stderr.
+#SNX_RS_LOG="/var/log/snx-rs.log"
